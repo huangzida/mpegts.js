@@ -57,6 +57,7 @@ declare class MSEController {
     appendMediaSegment(mediaSegment: any): void;
     flush(): void;
     endOfStream(): void;
+    _readSourceBufferBuffered(sb: any): any;
     _needCleanupSourceBuffer(): boolean;
     _doCleanupSourceBuffer(): void;
     _updateMediaSourceDuration(): void;

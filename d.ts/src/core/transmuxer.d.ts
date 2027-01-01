@@ -6,6 +6,7 @@ declare class Transmuxer {
     /** @type {Blob | Worker | null | undefined} */
     _worker: Blob | Worker | null | undefined;
     _workerDestroying: boolean | undefined;
+    _workerDestroyTimeout: any;
     e: {
         onLoggingConfigChanged: (config: any) => void;
     } | undefined;

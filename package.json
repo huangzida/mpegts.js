@@ -1,12 +1,16 @@
 {
-  "name": "mpegts.js",
-  "version": "1.8.2",
-  "description": "HTML5 MPEG2-TS Stream Player",
+  "name": "@huangzida/mpegts.js",
+  "version": "1.8.3-hz.1",
+  "description": "HTML5 MPEG2-TS Stream Player (huangzida fork of xqq/mpegts.js master + 24-player wall fixes; see PRs xqq/mpegts.js#317-#320)",
   "main": "./dist/mpegts.js",
   "types": "./d.ts/mpegts.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xqq/mpegts.js"
+    "url": "git+https://github.com/huangzida/mpegts.js.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "fork"
   },
   "keywords": [
     "html5",

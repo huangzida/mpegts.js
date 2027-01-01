@@ -1,0 +1,51 @@
+name: Publish to npm
+
+# Fork release pipeline: tag push (v*) builds dist/ from source and publishes via npm Trusted
+# Publishing (OIDC). The package is @huangzida/mpegts.js (see package.json on release/fork).
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (skip actual publish)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Update npm for trusted publishing (>= 11.5.1)
+        run: npm install -g npm@latest && npm --version
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish
+        if: github.event.inputs.dry_run != 'true'
+        run: npm publish --access public --provenance
+
+      - name: Dry run publish
+        if: github.event.inputs.dry_run == 'true'
+        run: npm publish --access public --provenance --dry-run

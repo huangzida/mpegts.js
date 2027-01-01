@@ -8,6 +8,7 @@ declare class PlayerEngineDedicatedThread implements PlayerEngine {
     private _media_element;
     private _worker;
     private _worker_destroying;
+    private _worker_destroy_timeout;
     private _seeking_handler;
     private _loading_controller;
     private _startup_stall_jumper;

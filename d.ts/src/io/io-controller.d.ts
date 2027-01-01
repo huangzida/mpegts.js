@@ -16,8 +16,7 @@ declare class IOController {
     _stashInitialSize: any;
     _stashUsed: number;
     _stashSize: any;
-    _bufferSize: number;
-    _stashBuffer: ArrayBuffer;
+    _stashBuffer: ArrayBuffer | null;
     _stashByteStart: number;
     _enableStash: boolean;
     _loader: any;
@@ -48,6 +47,7 @@ declare class IOController {
     _onComplete: any;
     _onRedirect: any;
     _onRecoveredEarlyEof: any;
+    _bufferSize: any;
     destroy(): void;
     isWorking(): any;
     isPaused(): boolean;
@@ -87,6 +87,7 @@ declare class IOController {
      */
     _internalSeek(bytes: any, dropUnconsumed: any): void;
     updateUrl(url: any): void;
+    _ensureStashBuffer(): void;
     _expandBuffer(expectedBytes: any): void;
     _normalizeSpeed(input: any): number | undefined;
     _adjustStashSize(normalized: any): void;
